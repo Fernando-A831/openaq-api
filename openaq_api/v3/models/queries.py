@@ -25,7 +25,7 @@ from pydantic import (
     field_validator,
     model_validator,
 )
-from pydantic_core import CoreSchema, core_schema
+from pydantic_core import CoreSchema, PydanticCustomError, core_schema
 
 logger = logging.getLogger("queries")
 
@@ -461,6 +461,16 @@ class CountryIsoQuery(QueryBaseModel):
         description="Limit the results to a specific country using ISO 3166-1 alpha-2 code",
         examples=["US"],
     )
+
+    @field_validator("iso")
+    @classmethod
+    def check_iso_format(cls, v):
+        if v is not None and not (len(v) == 2 and v.isascii() and v.isalpha()):
+            raise PydanticCustomError(
+                "iso_format",
+                "iso must be a 2-letter country code (ISO 3166-1 alpha-2), e.g. US",
+            )
+        return v
 
     @model_validator(mode="before")
     @classmethod

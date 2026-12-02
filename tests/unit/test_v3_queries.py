@@ -317,6 +317,12 @@ class TestCountryIsoQuery:
         assert where == "country->>'code' = :iso"
         assert params == {"iso": "us"}
 
+    @pytest.mark.parametrize("iso", ["USA", "U", "12", "U1", "toolongcode"])
+    def test_iso_not_two_letters(self, iso):
+        with pytest.raises(fastapi.exceptions.HTTPException) as e:
+            CountryIsoQuery(iso=iso)
+        assert e.value.status_code == 422
+
 
 class TestInstrumentQuery:
     def test_instruments_id_string_value(self):
