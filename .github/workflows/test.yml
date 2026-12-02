@@ -31,12 +31,12 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        working-directory: ./openaq_api
         run: |
-            pip install -r requirements_dev.txt
+            pip install poetry==2.5.2
+            poetry config virtualenvs.create false
+            poetry install --with test --no-interaction
       
       - name: Run tests
-        working-directory: ./openaq_api
         run: |
             pytest tests/unit/test_v3_queries.py -vv -s
 
