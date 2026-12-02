@@ -25,6 +25,7 @@ from pydantic import (
     field_validator,
     model_validator,
 )
+from pydantic.fields import FieldInfo
 from pydantic_core import CoreSchema, core_schema
 
 logger = logging.getLogger("queries")
@@ -80,9 +81,14 @@ def parameter_dependency_from_model(name: str, model_class):
             if field_model.alias not in ignore_in_docs:
                 names.append(field_model.alias)
                 annotations[field_model.alias] = field_model.annotation
-                if isinstance(field_model, fastapi.params.Path):
+                # pydantic >= 2.12 merges a field like `x: Int32 = Path(...)` into
+                # a plain FieldInfo, so check the object that was originally assigned
+                param = getattr(field_model, "_original_assignment", None)
+                if not isinstance(param, FieldInfo):
+                    param = field_model
+                if isinstance(param, fastapi.params.Path):
                     defaults.append(Path(description=field_model.description))
-                if isinstance(field_model, fastapi.params.Query):
+                if isinstance(param, fastapi.params.Query):
                     defaults.append(
                         Query(
                             field_model.default,
