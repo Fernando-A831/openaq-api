@@ -8,6 +8,8 @@ branches have been submitted upstream yet.
 
 ## The sweep: bad input to all 39 v3 endpoints
 
+![Before: 30 crashes and 6 bad values reaching the database out of 485 bad requests. After: all 485 return a proper 422.](before-after.svg)
+
 `count_500s.py` sends 485 bad requests (bad bbox, coordinates, radius, limit, page, ids,
 dates, iso, ...) to every v3 endpoint, with the database stubbed out. Run on the
 `release-2026-12-02` branch (Dec 2, 2026):
