@@ -35,11 +35,11 @@ All branches start from `release-2026-12-02`.
 
 | branch | what it does |
 |--------|--------------|
-| [`fix/iso-validation`](../../../tree/fix/iso-validation) | `iso=USA` or `iso=123` went to the database and came back as an empty result. Now it's a 422 asking for a 2-letter country code. |
-| [`fix/pydantic-212-path-params`](../../../tree/fix/pydantic-212-path-params) | The Int32 change (#413) crashed app startup on Pydantic 2.12+. Tested on 2.11, 2.12 and 2.13. (Upstream later moved to 2.14 another way.) |
-| [`fix/release-stale-tests`](../../../tree/fix/release-stale-tests) | The unit test file failed to load after a rename, so 0 tests ran. Also fixes a stale ORDER BY test. |
-| [`fix/date-test-expectations`](../../../tree/fix/date-test-expectations) | Builds on the branch above and fixes 5 date tests with wrong expectations. 88/88 pass. |
-| [`fix/ci-test-workflow`](../../../tree/fix/ci-test-workflow) | CI installed a file deleted in Feb 2025, so 0 of 7 runs passed. It now installs from poetry.lock. |
+| [`fix/iso-validation`](https://github.com/Fernando-A831/openaq-api/tree/fix/iso-validation) | `iso=USA` or `iso=123` went to the database and came back as an empty result. Now it's a 422 asking for a 2-letter country code. |
+| [`fix/pydantic-212-path-params`](https://github.com/Fernando-A831/openaq-api/tree/fix/pydantic-212-path-params) | The Int32 change (#413) crashed app startup on Pydantic 2.12+. Tested on 2.11, 2.12 and 2.13. (Upstream later moved to 2.14 another way.) |
+| [`fix/release-stale-tests`](https://github.com/Fernando-A831/openaq-api/tree/fix/release-stale-tests) | The unit test file failed to load after a rename, so 0 tests ran. Also fixes a stale ORDER BY test. |
+| [`fix/date-test-expectations`](https://github.com/Fernando-A831/openaq-api/tree/fix/date-test-expectations) | Builds on the branch above and fixes 5 date tests with wrong expectations. 88/88 pass. |
+| [`fix/ci-test-workflow`](https://github.com/Fernando-A831/openaq-api/tree/fix/ci-test-workflow) | CI installed a file deleted in Feb 2025, so 0 of 7 runs passed. It now installs from poetry.lock. |
 
 `test_validation_errors.py` is my route-level regression test for #388. It calls the real
 /v3 routes, not a toy app.
