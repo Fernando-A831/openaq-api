@@ -1,0 +1,486 @@
+endpoint,param,bad_value,result,note
+/v3/instruments/{instruments_id},instruments_id,abc,422,body not a JSON object
+/v3/instruments/{instruments_id},instruments_id,0,422,
+/v3/instruments/{instruments_id},instruments_id,-1,422,
+/v3/instruments/{instruments_id},instruments_id,99999999999,422,
+/v3/instruments,order_by,nope,422,body not a JSON object
+/v3/instruments,sort_order,sideways,422,body not a JSON object
+/v3/instruments,limit,0,422,
+/v3/instruments,limit,-1,422,
+/v3/instruments,limit,abc,422,body not a JSON object
+/v3/instruments,limit,100000,422,
+/v3/instruments,page,0,422,
+/v3/instruments,page,-1,422,
+/v3/instruments,page,abc,422,body not a JSON object
+/v3/manufacturers/{manufacturers_id}/instruments,manufacturers_id,abc,422,body not a JSON object
+/v3/manufacturers/{manufacturers_id}/instruments,manufacturers_id,0,422,
+/v3/manufacturers/{manufacturers_id}/instruments,manufacturers_id,-1,422,
+/v3/manufacturers/{manufacturers_id}/instruments,manufacturers_id,99999999999,422,
+/v3/locations/{locations_id},locations_id,abc,422,body not a JSON object
+/v3/locations/{locations_id},locations_id,0,422,
+/v3/locations/{locations_id},locations_id,-1,422,
+/v3/locations/{locations_id},locations_id,99999999999,422,
+/v3/locations,coordinates,"95,10",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/locations,coordinates,foo,500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/locations,coordinates,"1,1,1",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/locations,radius,-5,422,body not a JSON object
+/v3/locations,radius,999999999,422,body not a JSON object
+/v3/locations,radius,abc,422,body not a JSON object
+/v3/locations,providers_id,"1,abc",422,body not a JSON object
+/v3/locations,providers_id,0,422,body not a JSON object
+/v3/locations,providers_id,99999999999,422,body not a JSON object
+/v3/locations,parameters_id,"1,abc",422,body not a JSON object
+/v3/locations,parameters_id,0,422,body not a JSON object
+/v3/locations,parameters_id,99999999999,422,body not a JSON object
+/v3/locations,limit,0,422,
+/v3/locations,limit,-1,422,
+/v3/locations,limit,abc,422,body not a JSON object
+/v3/locations,limit,100000,422,
+/v3/locations,page,0,422,
+/v3/locations,page,-1,422,
+/v3/locations,page,abc,422,body not a JSON object
+/v3/locations,owner_contacts_id,"1,abc",422,body not a JSON object
+/v3/locations,owner_contacts_id,0,422,body not a JSON object
+/v3/locations,owner_contacts_id,99999999999,422,body not a JSON object
+/v3/locations,manufacturers_id,"1,abc",422,body not a JSON object
+/v3/locations,manufacturers_id,0,422,body not a JSON object
+/v3/locations,manufacturers_id,99999999999,422,body not a JSON object
+/v3/locations,order_by,nope,422,body not a JSON object
+/v3/locations,sort_order,sideways,422,body not a JSON object
+/v3/locations,licenses_id,"1,abc",422,body not a JSON object
+/v3/locations,licenses_id,0,422,body not a JSON object
+/v3/locations,licenses_id,99999999999,422,body not a JSON object
+/v3/locations,monitor,maybe,422,body not a JSON object
+/v3/locations,mobile,maybe,422,body not a JSON object
+/v3/locations,instruments_id,"1,abc",422,body not a JSON object
+/v3/locations,instruments_id,0,422,body not a JSON object
+/v3/locations,instruments_id,99999999999,422,body not a JSON object
+/v3/locations,iso,123,passed validation,
+/v3/locations,iso,toolongcode,passed validation,
+/v3/locations,countries_id,"1,abc",422,body not a JSON object
+/v3/locations,countries_id,0,422,body not a JSON object
+/v3/locations,countries_id,99999999999,422,body not a JSON object
+/v3/locations,bbox,"10,10,0,0",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/locations,bbox,"-200,0,0,10",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/locations,bbox,"1,2,3",422,
+/v3/locations,bbox,"a,b,c,d",422,
+/v3/locations,bbox,"1,2,3,4,5",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/locations,bbox,"1,2,3,4abc",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/locations,countries_id+iso,countries_id=1&iso=US,500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/locations,bbox+coordinates+radius,"bbox=0,0,1,1&coordinates=1,1&radius=100",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/locations,coordinates+radius,radius=100,500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/licenses/{licenses_id},licenses_id,abc,422,body not a JSON object
+/v3/licenses/{licenses_id},licenses_id,0,422,
+/v3/licenses/{licenses_id},licenses_id,-1,422,
+/v3/licenses/{licenses_id},licenses_id,99999999999,422,
+/v3/licenses,order_by,nope,422,body not a JSON object
+/v3/licenses,sort_order,sideways,422,body not a JSON object
+/v3/licenses,limit,0,422,
+/v3/licenses,limit,-1,422,
+/v3/licenses,limit,abc,422,body not a JSON object
+/v3/licenses,limit,100000,422,
+/v3/licenses,page,0,422,
+/v3/licenses,page,-1,422,
+/v3/licenses,page,abc,422,body not a JSON object
+/v3/parameters/{parameters_id},parameters_id,abc,422,body not a JSON object
+/v3/parameters/{parameters_id},parameters_id,0,422,
+/v3/parameters/{parameters_id},parameters_id,-1,422,
+/v3/parameters/{parameters_id},parameters_id,99999999999,422,
+/v3/parameters,order_by,nope,422,body not a JSON object
+/v3/parameters,sort_order,sideways,422,body not a JSON object
+/v3/parameters,coordinates,"95,10",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/parameters,coordinates,foo,500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/parameters,coordinates,"1,1,1",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/parameters,radius,-5,422,body not a JSON object
+/v3/parameters,radius,999999999,422,body not a JSON object
+/v3/parameters,radius,abc,422,body not a JSON object
+/v3/parameters,bbox,"10,10,0,0",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/parameters,bbox,"-200,0,0,10",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/parameters,bbox,"1,2,3",422,
+/v3/parameters,bbox,"a,b,c,d",422,
+/v3/parameters,bbox,"1,2,3,4,5",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/parameters,bbox,"1,2,3,4abc",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/parameters,iso,123,passed validation,
+/v3/parameters,iso,toolongcode,passed validation,
+/v3/parameters,countries_id,"1,abc",422,body not a JSON object
+/v3/parameters,countries_id,0,422,body not a JSON object
+/v3/parameters,countries_id,99999999999,422,body not a JSON object
+/v3/parameters,limit,0,422,
+/v3/parameters,limit,-1,422,
+/v3/parameters,limit,abc,422,body not a JSON object
+/v3/parameters,limit,100000,422,
+/v3/parameters,page,0,422,
+/v3/parameters,page,-1,422,
+/v3/parameters,page,abc,422,body not a JSON object
+/v3/parameters,countries_id+iso,countries_id=1&iso=US,500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/parameters,bbox+coordinates+radius,"bbox=0,0,1,1&coordinates=1,1&radius=100",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/parameters,coordinates+radius,radius=100,500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/countries/{countries_id},countries_id,abc,422,body not a JSON object
+/v3/countries/{countries_id},countries_id,0,422,body not a JSON object
+/v3/countries/{countries_id},countries_id,-1,422,body not a JSON object
+/v3/countries/{countries_id},countries_id,99999999999,422,body not a JSON object
+/v3/countries,order_by,nope,422,body not a JSON object
+/v3/countries,sort_order,sideways,422,body not a JSON object
+/v3/countries,providers_id,"1,abc",422,body not a JSON object
+/v3/countries,providers_id,0,422,body not a JSON object
+/v3/countries,providers_id,99999999999,422,body not a JSON object
+/v3/countries,parameters_id,"1,abc",422,body not a JSON object
+/v3/countries,parameters_id,0,422,body not a JSON object
+/v3/countries,parameters_id,99999999999,422,body not a JSON object
+/v3/countries,limit,0,422,
+/v3/countries,limit,-1,422,
+/v3/countries,limit,abc,422,body not a JSON object
+/v3/countries,limit,100000,422,
+/v3/countries,page,0,422,
+/v3/countries,page,-1,422,
+/v3/countries,page,abc,422,body not a JSON object
+/v3/manufacturers/{manufacturers_id},manufacturers_id,abc,422,body not a JSON object
+/v3/manufacturers/{manufacturers_id},manufacturers_id,0,422,
+/v3/manufacturers/{manufacturers_id},manufacturers_id,-1,422,
+/v3/manufacturers/{manufacturers_id},manufacturers_id,99999999999,422,
+/v3/manufacturers,order_by,nope,422,body not a JSON object
+/v3/manufacturers,sort_order,sideways,422,body not a JSON object
+/v3/manufacturers,limit,0,422,
+/v3/manufacturers,limit,-1,422,
+/v3/manufacturers,limit,abc,422,body not a JSON object
+/v3/manufacturers,limit,100000,422,
+/v3/manufacturers,page,0,422,
+/v3/manufacturers,page,-1,422,
+/v3/manufacturers,page,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements,sensors_id,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements,sensors_id,0,422,
+/v3/sensors/{sensors_id}/measurements,sensors_id,-1,422,
+/v3/sensors/{sensors_id}/measurements,sensors_id,99999999999,422,
+/v3/sensors/{sensors_id}/measurements,datetime_to,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements,datetime_to,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements,datetime_from,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements,datetime_from,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements,limit,0,422,
+/v3/sensors/{sensors_id}/measurements,limit,-1,422,
+/v3/sensors/{sensors_id}/measurements,limit,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements,limit,100000,422,
+/v3/sensors/{sensors_id}/measurements,page,0,422,
+/v3/sensors/{sensors_id}/measurements,page,-1,422,
+/v3/sensors/{sensors_id}/measurements,page,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements,datetime_from+datetime_to,datetime_from=2024-02-01&datetime_to=2024-01-01,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements/hourly,sensors_id,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements/hourly,sensors_id,0,422,
+/v3/sensors/{sensors_id}/measurements/hourly,sensors_id,-1,422,
+/v3/sensors/{sensors_id}/measurements/hourly,sensors_id,99999999999,422,
+/v3/sensors/{sensors_id}/measurements/hourly,datetime_to,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements/hourly,datetime_to,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements/hourly,datetime_from,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements/hourly,datetime_from,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements/hourly,limit,0,422,
+/v3/sensors/{sensors_id}/measurements/hourly,limit,-1,422,
+/v3/sensors/{sensors_id}/measurements/hourly,limit,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements/hourly,limit,100000,422,
+/v3/sensors/{sensors_id}/measurements/hourly,page,0,422,
+/v3/sensors/{sensors_id}/measurements/hourly,page,-1,422,
+/v3/sensors/{sensors_id}/measurements/hourly,page,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements/hourly,datetime_from+datetime_to,datetime_from=2024-02-01&datetime_to=2024-01-01,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements/daily,sensors_id,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements/daily,sensors_id,0,422,
+/v3/sensors/{sensors_id}/measurements/daily,sensors_id,-1,422,
+/v3/sensors/{sensors_id}/measurements/daily,sensors_id,99999999999,422,
+/v3/sensors/{sensors_id}/measurements/daily,datetime_to,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements/daily,datetime_to,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements/daily,datetime_from,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements/daily,datetime_from,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements/daily,limit,0,422,
+/v3/sensors/{sensors_id}/measurements/daily,limit,-1,422,
+/v3/sensors/{sensors_id}/measurements/daily,limit,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements/daily,limit,100000,422,
+/v3/sensors/{sensors_id}/measurements/daily,page,0,422,
+/v3/sensors/{sensors_id}/measurements/daily,page,-1,422,
+/v3/sensors/{sensors_id}/measurements/daily,page,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/measurements/daily,datetime_from+datetime_to,datetime_from=2024-02-01&datetime_to=2024-01-01,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours,sensors_id,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours,sensors_id,0,422,
+/v3/sensors/{sensors_id}/hours,sensors_id,-1,422,
+/v3/sensors/{sensors_id}/hours,sensors_id,99999999999,422,
+/v3/sensors/{sensors_id}/hours,datetime_to,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours,datetime_to,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours,datetime_from,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours,datetime_from,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours,limit,0,422,
+/v3/sensors/{sensors_id}/hours,limit,-1,422,
+/v3/sensors/{sensors_id}/hours,limit,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours,limit,100000,422,
+/v3/sensors/{sensors_id}/hours,page,0,422,
+/v3/sensors/{sensors_id}/hours,page,-1,422,
+/v3/sensors/{sensors_id}/hours,page,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours,datetime_from+datetime_to,datetime_from=2024-02-01&datetime_to=2024-01-01,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/daily,sensors_id,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/daily,sensors_id,0,422,
+/v3/sensors/{sensors_id}/hours/daily,sensors_id,-1,422,
+/v3/sensors/{sensors_id}/hours/daily,sensors_id,99999999999,422,
+/v3/sensors/{sensors_id}/hours/daily,datetime_to,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/daily,datetime_to,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/daily,datetime_from,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/daily,datetime_from,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/daily,limit,0,422,
+/v3/sensors/{sensors_id}/hours/daily,limit,-1,422,
+/v3/sensors/{sensors_id}/hours/daily,limit,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/daily,limit,100000,422,
+/v3/sensors/{sensors_id}/hours/daily,page,0,422,
+/v3/sensors/{sensors_id}/hours/daily,page,-1,422,
+/v3/sensors/{sensors_id}/hours/daily,page,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/daily,datetime_from+datetime_to,datetime_from=2024-02-01&datetime_to=2024-01-01,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/monthly,sensors_id,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/monthly,sensors_id,0,422,
+/v3/sensors/{sensors_id}/hours/monthly,sensors_id,-1,422,
+/v3/sensors/{sensors_id}/hours/monthly,sensors_id,99999999999,422,
+/v3/sensors/{sensors_id}/hours/monthly,datetime_to,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/monthly,datetime_to,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/monthly,datetime_from,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/monthly,datetime_from,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/monthly,limit,0,422,
+/v3/sensors/{sensors_id}/hours/monthly,limit,-1,422,
+/v3/sensors/{sensors_id}/hours/monthly,limit,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/monthly,limit,100000,422,
+/v3/sensors/{sensors_id}/hours/monthly,page,0,422,
+/v3/sensors/{sensors_id}/hours/monthly,page,-1,422,
+/v3/sensors/{sensors_id}/hours/monthly,page,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/monthly,datetime_from+datetime_to,datetime_from=2024-02-01&datetime_to=2024-01-01,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/yearly,sensors_id,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/yearly,sensors_id,0,422,
+/v3/sensors/{sensors_id}/hours/yearly,sensors_id,-1,422,
+/v3/sensors/{sensors_id}/hours/yearly,sensors_id,99999999999,422,
+/v3/sensors/{sensors_id}/hours/yearly,datetime_to,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/yearly,datetime_to,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/yearly,datetime_from,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/yearly,datetime_from,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/yearly,limit,0,422,
+/v3/sensors/{sensors_id}/hours/yearly,limit,-1,422,
+/v3/sensors/{sensors_id}/hours/yearly,limit,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/yearly,limit,100000,422,
+/v3/sensors/{sensors_id}/hours/yearly,page,0,422,
+/v3/sensors/{sensors_id}/hours/yearly,page,-1,422,
+/v3/sensors/{sensors_id}/hours/yearly,page,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/yearly,datetime_from+datetime_to,datetime_from=2024-02-01&datetime_to=2024-01-01,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/hourofday,sensors_id,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/hourofday,sensors_id,0,422,
+/v3/sensors/{sensors_id}/hours/hourofday,sensors_id,-1,422,
+/v3/sensors/{sensors_id}/hours/hourofday,sensors_id,99999999999,422,
+/v3/sensors/{sensors_id}/hours/hourofday,datetime_to,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/hourofday,datetime_to,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/hourofday,datetime_from,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/hourofday,datetime_from,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/hourofday,datetime_from+datetime_to,datetime_from=2024-02-01&datetime_to=2024-01-01,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/dayofweek,sensors_id,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/dayofweek,sensors_id,0,422,
+/v3/sensors/{sensors_id}/hours/dayofweek,sensors_id,-1,422,
+/v3/sensors/{sensors_id}/hours/dayofweek,sensors_id,99999999999,422,
+/v3/sensors/{sensors_id}/hours/dayofweek,datetime_to,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/dayofweek,datetime_to,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/dayofweek,datetime_from,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/dayofweek,datetime_from,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/dayofweek,datetime_from+datetime_to,datetime_from=2024-02-01&datetime_to=2024-01-01,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/monthofyear,sensors_id,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/monthofyear,sensors_id,0,422,
+/v3/sensors/{sensors_id}/hours/monthofyear,sensors_id,-1,422,
+/v3/sensors/{sensors_id}/hours/monthofyear,sensors_id,99999999999,422,
+/v3/sensors/{sensors_id}/hours/monthofyear,datetime_to,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/monthofyear,datetime_to,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/monthofyear,datetime_from,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/monthofyear,datetime_from,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/hours/monthofyear,datetime_from+datetime_to,datetime_from=2024-02-01&datetime_to=2024-01-01,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/dayofweek,sensors_id,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/dayofweek,sensors_id,0,422,
+/v3/sensors/{sensors_id}/days/dayofweek,sensors_id,-1,422,
+/v3/sensors/{sensors_id}/days/dayofweek,sensors_id,99999999999,422,
+/v3/sensors/{sensors_id}/days/dayofweek,date_to,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/dayofweek,date_to,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/dayofweek,date_from,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/dayofweek,date_from,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/dayofweek,date_from+date_to,date_from=2024-02-01&date_to=2024-01-01,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/monthofyear,sensors_id,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/monthofyear,sensors_id,0,422,
+/v3/sensors/{sensors_id}/days/monthofyear,sensors_id,-1,422,
+/v3/sensors/{sensors_id}/days/monthofyear,sensors_id,99999999999,422,
+/v3/sensors/{sensors_id}/days/monthofyear,date_to,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/monthofyear,date_to,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/monthofyear,date_from,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/monthofyear,date_from,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/monthofyear,date_from+date_to,date_from=2024-02-01&date_to=2024-01-01,422,body not a JSON object
+/v3/sensors/{sensors_id}/days,sensors_id,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/days,sensors_id,0,422,
+/v3/sensors/{sensors_id}/days,sensors_id,-1,422,
+/v3/sensors/{sensors_id}/days,sensors_id,99999999999,422,
+/v3/sensors/{sensors_id}/days,date_to,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/days,date_to,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/days,date_from,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/days,date_from,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/days,limit,0,422,
+/v3/sensors/{sensors_id}/days,limit,-1,422,
+/v3/sensors/{sensors_id}/days,limit,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/days,limit,100000,422,
+/v3/sensors/{sensors_id}/days,page,0,422,
+/v3/sensors/{sensors_id}/days,page,-1,422,
+/v3/sensors/{sensors_id}/days,page,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/days,date_from+date_to,date_from=2024-02-01&date_to=2024-01-01,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/monthly,sensors_id,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/monthly,sensors_id,0,422,
+/v3/sensors/{sensors_id}/days/monthly,sensors_id,-1,422,
+/v3/sensors/{sensors_id}/days/monthly,sensors_id,99999999999,422,
+/v3/sensors/{sensors_id}/days/monthly,date_to,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/monthly,date_to,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/monthly,date_from,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/monthly,date_from,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/monthly,limit,0,422,
+/v3/sensors/{sensors_id}/days/monthly,limit,-1,422,
+/v3/sensors/{sensors_id}/days/monthly,limit,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/monthly,limit,100000,422,
+/v3/sensors/{sensors_id}/days/monthly,page,0,422,
+/v3/sensors/{sensors_id}/days/monthly,page,-1,422,
+/v3/sensors/{sensors_id}/days/monthly,page,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/monthly,date_from+date_to,date_from=2024-02-01&date_to=2024-01-01,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/yearly,sensors_id,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/yearly,sensors_id,0,422,
+/v3/sensors/{sensors_id}/days/yearly,sensors_id,-1,422,
+/v3/sensors/{sensors_id}/days/yearly,sensors_id,99999999999,422,
+/v3/sensors/{sensors_id}/days/yearly,date_to,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/yearly,date_to,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/yearly,date_from,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/yearly,date_from,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/yearly,limit,0,422,
+/v3/sensors/{sensors_id}/days/yearly,limit,-1,422,
+/v3/sensors/{sensors_id}/days/yearly,limit,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/yearly,limit,100000,422,
+/v3/sensors/{sensors_id}/days/yearly,page,0,422,
+/v3/sensors/{sensors_id}/days/yearly,page,-1,422,
+/v3/sensors/{sensors_id}/days/yearly,page,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/days/yearly,date_from+date_to,date_from=2024-02-01&date_to=2024-01-01,422,body not a JSON object
+/v3/sensors/{sensors_id}/years,sensors_id,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/years,sensors_id,0,422,
+/v3/sensors/{sensors_id}/years,sensors_id,-1,422,
+/v3/sensors/{sensors_id}/years,sensors_id,99999999999,422,
+/v3/sensors/{sensors_id}/years,date_to,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/years,date_to,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/years,date_from,xyz,422,body not a JSON object
+/v3/sensors/{sensors_id}/years,date_from,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensors_id}/years,limit,0,422,
+/v3/sensors/{sensors_id}/years,limit,-1,422,
+/v3/sensors/{sensors_id}/years,limit,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/years,limit,100000,422,
+/v3/sensors/{sensors_id}/years,page,0,422,
+/v3/sensors/{sensors_id}/years,page,-1,422,
+/v3/sensors/{sensors_id}/years,page,abc,422,body not a JSON object
+/v3/sensors/{sensors_id}/years,date_from+date_to,date_from=2024-02-01&date_to=2024-01-01,422,body not a JSON object
+/v3/owners/{owners_id},owners_id,abc,422,body not a JSON object
+/v3/owners/{owners_id},owners_id,0,422,
+/v3/owners/{owners_id},owners_id,-1,422,
+/v3/owners/{owners_id},owners_id,99999999999,422,
+/v3/owners,order_by,nope,422,body not a JSON object
+/v3/owners,sort_order,sideways,422,body not a JSON object
+/v3/owners,limit,0,422,
+/v3/owners,limit,-1,422,
+/v3/owners,limit,abc,422,body not a JSON object
+/v3/owners,limit,100000,422,
+/v3/owners,page,0,422,
+/v3/owners,page,-1,422,
+/v3/owners,page,abc,422,body not a JSON object
+/v3/providers/{providers_id},providers_id,abc,422,body not a JSON object
+/v3/providers/{providers_id},providers_id,0,422,
+/v3/providers/{providers_id},providers_id,-1,422,
+/v3/providers/{providers_id},providers_id,99999999999,422,
+/v3/providers,order_by,nope,422,body not a JSON object
+/v3/providers,sort_order,sideways,422,body not a JSON object
+/v3/providers,parameters_id,"1,abc",422,body not a JSON object
+/v3/providers,parameters_id,0,422,body not a JSON object
+/v3/providers,parameters_id,99999999999,422,body not a JSON object
+/v3/providers,monitor,maybe,422,body not a JSON object
+/v3/providers,iso,123,passed validation,
+/v3/providers,iso,toolongcode,passed validation,
+/v3/providers,countries_id,"1,abc",422,body not a JSON object
+/v3/providers,countries_id,0,422,body not a JSON object
+/v3/providers,countries_id,99999999999,422,body not a JSON object
+/v3/providers,bbox,"10,10,0,0",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/providers,bbox,"-200,0,0,10",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/providers,bbox,"1,2,3",422,
+/v3/providers,bbox,"a,b,c,d",422,
+/v3/providers,bbox,"1,2,3,4,5",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/providers,bbox,"1,2,3,4abc",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/providers,coordinates,"95,10",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/providers,coordinates,foo,500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/providers,coordinates,"1,1,1",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/providers,radius,-5,422,body not a JSON object
+/v3/providers,radius,999999999,422,body not a JSON object
+/v3/providers,radius,abc,422,body not a JSON object
+/v3/providers,limit,0,422,
+/v3/providers,limit,-1,422,
+/v3/providers,limit,abc,422,body not a JSON object
+/v3/providers,limit,100000,422,
+/v3/providers,page,0,422,
+/v3/providers,page,-1,422,
+/v3/providers,page,abc,422,body not a JSON object
+/v3/providers,countries_id+iso,countries_id=1&iso=US,500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/providers,bbox+coordinates+radius,"bbox=0,0,1,1&coordinates=1,1&radius=100",500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/providers,coordinates+radius,radius=100,500,TypeError: Object of type ValueError is not JSON serializable @ C:\Program Files\Python313\Lib\json\encoder.py:180
+/v3/locations/{locations_id}/sensors,locations_id,abc,422,body not a JSON object
+/v3/locations/{locations_id}/sensors,locations_id,0,422,
+/v3/locations/{locations_id}/sensors,locations_id,-1,422,
+/v3/locations/{locations_id}/sensors,locations_id,99999999999,422,
+/v3/sensors/{sensors_id},sensors_id,abc,422,body not a JSON object
+/v3/sensors/{sensors_id},sensors_id,0,422,
+/v3/sensors/{sensors_id},sensors_id,-1,422,
+/v3/sensors/{sensors_id},sensors_id,99999999999,422,
+/v3/parameters/{parameters_id}/latest,parameters_id,abc,422,body not a JSON object
+/v3/parameters/{parameters_id}/latest,parameters_id,0,422,
+/v3/parameters/{parameters_id}/latest,parameters_id,-1,422,
+/v3/parameters/{parameters_id}/latest,parameters_id,99999999999,422,
+/v3/parameters/{parameters_id}/latest,limit,0,422,
+/v3/parameters/{parameters_id}/latest,limit,-1,422,
+/v3/parameters/{parameters_id}/latest,limit,abc,422,body not a JSON object
+/v3/parameters/{parameters_id}/latest,limit,100000,422,
+/v3/parameters/{parameters_id}/latest,page,0,422,
+/v3/parameters/{parameters_id}/latest,page,-1,422,
+/v3/parameters/{parameters_id}/latest,page,abc,422,body not a JSON object
+/v3/parameters/{parameters_id}/latest,order_by,nope,422,body not a JSON object
+/v3/parameters/{parameters_id}/latest,sort_order,sideways,422,body not a JSON object
+/v3/parameters/{parameters_id}/latest,datetime_min,xyz,422,body not a JSON object
+/v3/locations/{locations_id}/latest,locations_id,abc,422,body not a JSON object
+/v3/locations/{locations_id}/latest,locations_id,0,422,
+/v3/locations/{locations_id}/latest,locations_id,-1,422,
+/v3/locations/{locations_id}/latest,locations_id,99999999999,422,
+/v3/locations/{locations_id}/latest,limit,0,422,
+/v3/locations/{locations_id}/latest,limit,-1,422,
+/v3/locations/{locations_id}/latest,limit,abc,422,body not a JSON object
+/v3/locations/{locations_id}/latest,limit,100000,422,
+/v3/locations/{locations_id}/latest,page,0,422,
+/v3/locations/{locations_id}/latest,page,-1,422,
+/v3/locations/{locations_id}/latest,page,abc,422,body not a JSON object
+/v3/locations/{locations_id}/latest,datetime_min,xyz,422,body not a JSON object
+/v3/locations/{locations_id}/flags,locations_id,abc,422,body not a JSON object
+/v3/locations/{locations_id}/flags,locations_id,0,422,
+/v3/locations/{locations_id}/flags,locations_id,-1,422,
+/v3/locations/{locations_id}/flags,locations_id,99999999999,422,
+/v3/locations/{locations_id}/flags,limit,0,422,
+/v3/locations/{locations_id}/flags,limit,-1,422,
+/v3/locations/{locations_id}/flags,limit,abc,422,body not a JSON object
+/v3/locations/{locations_id}/flags,limit,100000,422,
+/v3/locations/{locations_id}/flags,page,0,422,
+/v3/locations/{locations_id}/flags,page,-1,422,
+/v3/locations/{locations_id}/flags,page,abc,422,body not a JSON object
+/v3/locations/{locations_id}/flags,datetime_from,xyz,422,body not a JSON object
+/v3/locations/{locations_id}/flags,datetime_from,2024-13-45,422,body not a JSON object
+/v3/locations/{locations_id}/flags,datetime_to,xyz,422,body not a JSON object
+/v3/locations/{locations_id}/flags,datetime_to,2024-13-45,422,body not a JSON object
+/v3/locations/{locations_id}/flags,datetime_from+datetime_to,datetime_from=2024-02-01&datetime_to=2024-01-01,422,body not a JSON object
+/v3/sensors/{sensor_id}/flags,sensor_id,abc,422,body not a JSON object
+/v3/sensors/{sensor_id}/flags,sensor_id,0,422,
+/v3/sensors/{sensor_id}/flags,sensor_id,-1,422,
+/v3/sensors/{sensor_id}/flags,sensor_id,99999999999,422,
+/v3/sensors/{sensor_id}/flags,limit,0,422,
+/v3/sensors/{sensor_id}/flags,limit,-1,422,
+/v3/sensors/{sensor_id}/flags,limit,abc,422,body not a JSON object
+/v3/sensors/{sensor_id}/flags,limit,100000,422,
+/v3/sensors/{sensor_id}/flags,page,0,422,
+/v3/sensors/{sensor_id}/flags,page,-1,422,
+/v3/sensors/{sensor_id}/flags,page,abc,422,body not a JSON object
+/v3/sensors/{sensor_id}/flags,datetime_from,xyz,422,body not a JSON object
+/v3/sensors/{sensor_id}/flags,datetime_from,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensor_id}/flags,datetime_to,xyz,422,body not a JSON object
+/v3/sensors/{sensor_id}/flags,datetime_to,2024-13-45,422,body not a JSON object
+/v3/sensors/{sensor_id}/flags,datetime_from+datetime_to,datetime_from=2024-02-01&datetime_to=2024-01-01,422,body not a JSON object
